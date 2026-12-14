@@ -1,0 +1,784 @@
+{
+  "id": "ventnet",
+  "title": "Воздушный контур",
+  "subtitle": "Сбалансируй воздушные потоки шахтной сети в пределах лимита вентилятора.",
+  "tagline": "Учебная 2D-мнемосхема вентиляционной сети шахты: управляй регуляторами, перемычкой и ступенью вентилятора в единицах СИ.",
+  "domain": "Mine ventilation network fundamentals: node airflow conservation, Atkinson quadratic resistance law, parallel splits, short-circuit stoppings, throttling cost and fan operating point (SI units, simplified steady-state model)",
+  "knowledgeGoal": "Удерживать целевой расход воздуха во всех параллельных рабочих забоях при изменении сопротивлений и нарушении перемычки, избегая лишнего дросселирования и перегрузки вентилятора.",
+  "genre": {
+    "ru": "инженерная головоломка / симулятор сети",
+    "en": "engineering network puzzle"
+  },
+  "minutes": 7,
+  "entry": "game/index.html",
+  "version": "0.1.0",
+  "engine": "plain",
+  "platforms": [
+    "desktop",
+    "phone"
+  ],
+  "orientation": "any",
+  "presentation": "dom",
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "i18n": {
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "default": "ru",
+    "dir": "game/i18n",
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      }
+    }
+  },
+  "style": {
+    "source": "project",
+    "artBible": "design/art.md",
+    "palette": "design/palette.json",
+    "fonts": [
+      "game/assets/fonts/ibm-plex-mono-cyrillic-400.woff2",
+      "game/assets/fonts/ibm-plex-mono-cyrillic-600.woff2",
+      "game/assets/fonts/ibm-plex-mono-latin-400.woff2",
+      "game/assets/fonts/ibm-plex-mono-latin-600.woff2"
+    ]
+  },
+  "art": {
+    "line": "code",
+    "staging": {
+      "grounding": "not-applicable",
+      "reason": "Flat orthographic top-down 2D mine-ventilation engineering schematic with no ground plane or standing cast."
+    }
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "blueprint-schematic",
+    "stylisation": "Dark matte slate mine-ventilation control schematic with orthogonal 0/45/90-degree airways, tabular SI readouts, directional airflow chevrons, and isolated signal highlights on active controls.",
+    "palette": [
+      "#0d151c",
+      "#15222c",
+      "#283d4d",
+      "#ebf3f7",
+      "#38bdf8",
+      "#8b7cf6",
+      "#22c55e",
+      "#eab308",
+      "#f43f5e"
+    ],
+    "camera": "Flat orthographic top-down engineering schematic; left-to-right flow on desktop, vertical compact schematic on phone.",
+    "conceit": "Underground ventilation dispatch schematic"
+  },
+  "life": {
+    "cast": "scene"
+  },
+  "onboarding": {
+    "firstAction": "reg-w1-down"
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 160,
+    "minWinSteps": 20,
+    "rollouts": 4,
+    "rolloutDepth": 16
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "split-reg-w1-down",
+        "seed": 1,
+        "prefix": [],
+        "action": "reg-w1-down",
+        "target": {
+          "selector": "#world",
+          "region": [
+            0.27,
+            0.11,
+            0.26,
+            0.07
+          ]
+        },
+        "nextAction": "reg-w1-down"
+      },
+      {
+        "id": "split-reg-w2-down",
+        "seed": 1,
+        "prefix": [],
+        "action": "reg-w2-down"
+      },
+      {
+        "id": "split-reg-w3-down",
+        "seed": 1,
+        "prefix": [],
+        "action": "reg-w3-down"
+      },
+      {
+        "id": "split-fan-up",
+        "seed": 1,
+        "prefix": [],
+        "action": "fan-up"
+      },
+      {
+        "id": "split-fan-down",
+        "seed": 1,
+        "prefix": [],
+        "action": "fan-down"
+      },
+      {
+        "id": "shortcircuit-reg-w1-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w1-down"
+      },
+      {
+        "id": "shortcircuit-reg-w2-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w2-down"
+      },
+      {
+        "id": "shortcircuit-reg-w3-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w3-down"
+      },
+      {
+        "id": "shortcircuit-seal-b4",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit"
+        ],
+        "action": "seal-b4"
+      },
+      {
+        "id": "shortcircuit-fan-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit"
+        ],
+        "action": "fan-up"
+      },
+      {
+        "id": "shortcircuit-fan-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit"
+        ],
+        "action": "fan-down"
+      },
+      {
+        "id": "fanpoint-reg-w1-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w1-down"
+      },
+      {
+        "id": "fanpoint-reg-w2-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w2-down"
+      },
+      {
+        "id": "fanpoint-reg-w3-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w3-down"
+      },
+      {
+        "id": "fanpoint-seal-b4",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "seal-b4"
+      },
+      {
+        "id": "fanpoint-fan-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "fan-up"
+      },
+      {
+        "id": "fanpoint-fan-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "fan-down"
+      },
+      {
+        "id": "shift-reg-w1-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w1-down"
+      },
+      {
+        "id": "shift-reg-w2-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w2-down"
+      },
+      {
+        "id": "shift-reg-w3-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "reg-w3-down"
+      },
+      {
+        "id": "shift-fan-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "fan-up"
+      },
+      {
+        "id": "shift-fan-down",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "fan-down"
+      },
+      {
+        "id": "split-reg-w1-up",
+        "seed": 1,
+        "prefix": [
+          "reg-w1-down"
+        ],
+        "action": "reg-w1-up"
+      },
+      {
+        "id": "shortcircuit-reg-w1-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "reg-w1-down"
+        ],
+        "action": "reg-w1-up"
+      },
+      {
+        "id": "shortcircuit-reg-w2-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "reg-w2-down"
+        ],
+        "action": "reg-w2-up"
+      },
+      {
+        "id": "fanpoint-reg-w1-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "reg-w1-down"
+        ],
+        "action": "reg-w1-up"
+      },
+      {
+        "id": "fanpoint-reg-w2-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "reg-w2-down"
+        ],
+        "action": "reg-w2-up"
+      },
+      {
+        "id": "fanpoint-reg-w3-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "reg-w3-down"
+        ],
+        "action": "reg-w3-up"
+      },
+      {
+        "id": "shift-reg-w1-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "reg-w1-down"
+        ],
+        "action": "reg-w1-up"
+      },
+      {
+        "id": "shift-reg-w2-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "reg-w2-down"
+        ],
+        "action": "reg-w2-up"
+      },
+      {
+        "id": "shift-seal-b4",
+        "seed": 1,
+        "prefix": [
+          "reg-w1-down",
+          "reg-w1-down",
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "reg-w2-down",
+          "commit",
+          "reg-w3-down",
+          "commit",
+          "commit",
+          "reg-w3-up",
+          "commit",
+          "commit"
+        ],
+        "action": "seal-b4"
+      },
+      {
+        "id": "split-reg-w2-up",
+        "seed": 1,
+        "prefix": [
+          "reg-w2-down"
+        ],
+        "action": "reg-w2-up"
+      },
+      {
+        "id": "split-reg-w3-up",
+        "seed": 1,
+        "prefix": [
+          "reg-w3-down"
+        ],
+        "action": "reg-w3-up"
+      },
+      {
+        "id": "shortcircuit-reg-w3-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "reg-w3-down"
+        ],
+        "action": "reg-w3-up"
+      },
+      {
+        "id": "shift-reg-w3-up",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "reg-w3-down"
+        ],
+        "action": "reg-w3-up"
+      },
+      {
+        "id": "shift-won",
+        "seed": 1,
+        "prefix": [
+          "reg-w1-down",
+          "reg-w1-down",
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "commit",
+          "reg-w2-down",
+          "commit",
+          "reg-w3-down",
+          "commit",
+          "commit",
+          "reg-w3-up",
+          "commit",
+          "commit",
+          "seal-b4",
+          "commit",
+          "reg-w1-up",
+          "commit"
+        ],
+        "action": "commit",
+        "terminal": "won",
+        "target": {
+          "selector": "#world",
+          "region": [
+            0.27,
+            0.11,
+            0.26,
+            0.07
+          ]
+        }
+      },
+      {
+        "id": "shift-lost",
+        "seed": 1,
+        "prefix": [
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit",
+          "commit"
+        ],
+        "action": "commit",
+        "terminal": "lost",
+        "target": {
+          "selector": "#world",
+          "region": [
+            0.27,
+            0.11,
+            0.26,
+            0.07
+          ]
+        }
+      }
+    ]
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "ticks": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 12
+        },
+        "beat": {
+          "enum": [
+            "split",
+            "shortcircuit",
+            "fanpoint",
+            "shift"
+          ]
+        },
+        "movesLeft": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "integrity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "fanStep": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "qTot": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hFan": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hMax": {
+          "type": "number",
+          "minimum": 1
+        },
+        "pAir": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pMax": {
+          "type": "number",
+          "minimum": 1
+        },
+        "dpPar": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rEq": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stoppingSealed": {
+          "type": "boolean"
+        },
+        "qBypass": {
+          "type": "number",
+          "minimum": 0
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "enum": [
+                  "w1",
+                  "w2",
+                  "w3"
+                ]
+              },
+              "regNotch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "rTotal": {
+                "type": "number",
+                "minimum": 0
+              },
+              "rDist": {
+                "type": "number",
+                "minimum": 0
+              },
+              "q": {
+                "type": "number",
+                "minimum": 0
+              },
+              "qMin": {
+                "type": "number",
+                "minimum": 0
+              },
+              "qMax": {
+                "type": "number",
+                "minimum": 0
+              },
+              "state": {
+                "enum": [
+                  "low",
+                  "ok",
+                  "high"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "actionSpace": {
+      "reg-w1-down": {},
+      "reg-w1-up": {},
+      "reg-w2-down": {},
+      "reg-w2-up": {},
+      "reg-w3-down": {},
+      "reg-w3-up": {},
+      "seal-b4": {},
+      "fan-up": {},
+      "fan-down": {},
+      "commit": {}
+    },
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
+    },
+    "tasks": {
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 2,
+      "scenarios": [
+        "solo"
+      ],
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "ventilation-network-balancing",
+        "description": "Balance steady-state airflow across three parallel mine airways using regulators, crosscut stopping control, and fan speed steps under Atkinson's law, node conservation, and depression/air-power limits.",
+        "eval": {
+          "split": "heldout",
+          "scenario": "solo",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "score",
+            "stableTicks",
+            "peakPower"
+          ]
+        },
+        "leakCheck": "Vary future shift disturbances, reset seed and kernel RNG while keeping current resistances, stopping state, fan step, targets and remaining shift budget fixed."
+      }
+    ]
+  },
+  "firstlook": {
+    "ru": {
+      "about": "Управление учебной вентиляционной сетью шахты на инженерной мнемосхеме.",
+      "goal": "Удержать расход воздуха во всех трёх забоях в целевом коридоре, не превысив лимит депрессии и мощности вентилятора.",
+      "firstAction": "Прикрыть регулятор на избыточной ветви W1, чтобы направить больше воздуха в дальний забой W3.",
+      "confirmed": "Расход в W1 снизился, депрессия на параллельном блоке выросла, а подача в забой W3 увеличилась.",
+      "nextAction": "Довести все три забоя до зелёного коридора и зафиксировать такт смены."
+    },
+    "en": {
+      "about": "Operating a simplified underground mine ventilation network on an engineering schematic.",
+      "goal": "Keep airflow in all three working faces within their target bands without exceeding the fan pressure and air-power limit.",
+      "firstAction": "Throttle the regulator on over-supplied airway W1 to push more airflow into the starved deep face W3.",
+      "confirmed": "Airflow in W1 dropped, parallel pressure drop increased, and airflow into deep face W3 rose.",
+      "nextAction": "Bring all three faces into their green target bands and commit the shift step."
+    }
+  },
+  "offlineResources": {
+    "i18n/ru.json": "fetch",
+    "i18n/en.json": "fetch"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "palette": {
+    "slate-void": "#0d151c",
+    "console-hull": "#15222c",
+    "blueprint-grid": "#283d4d",
+    "drafting-ink": "#ebf3f7",
+    "muted-ink": "#8fa8ba",
+    "fresh-air": "#38bdf8",
+    "return-air": "#8b7cf6",
+    "target-ok": "#22c55e",
+    "pressure-warn": "#eab308",
+    "breach-alarm": "#f43f5e"
+  },
+  "properties": {
+    "--font-mono": "\"IBM Plex Mono\", ui-monospace, \"DejaVu Sans Mono\", monospace",
+    "--weight-regular": "400",
+    "--weight-bold": "600",
+    "--type-disclaimer": "11px",
+    "--type-small": "12px",
+    "--type-body": "14px",
+    "--type-label": "15px",
+    "--type-title": "20px",
+    "--type-display": "24px",
+    "--radius-panel": "6px",
+    "--radius-chip": "4px",
+    "--space-1": "4px",
+    "--space-2": "8px",
+    "--space-3": "12px",
+    "--space-4": "16px",
+    "--space-5": "24px"
+  }
+}

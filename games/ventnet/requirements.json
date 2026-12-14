@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Браузерная обучающая игра по базовым принципам вентиляционных сетей шахт (учебная модель в единицах СИ, двуязычная ru/en, 2D инженерная мнемосхема, 4 бита на 6-8 минут, без интеграции с VentSim)\n[clarify reply]\n1. Языки и профиль проверки: двуязычный интерфейс ru и en (переключение на лету без сброса эпизода, поддержка ?lang=ru|en). Стандартный ga verify.\n2. Размещение и поставка: изолированный пакет games/ventnet/, локальный запуск (ga serve), автономная статика и офлайн-экспорт ga export --format html и zip.\n3. Визуальный стиль: style.source project (design/art.md + design/palette.json), тёмная 2D инженерная мнемосхема / чертёж, engine plain, локальный кириллический OFL-шрифт.\n4. Физика урока №1 (6-8 минут, 4 бита): баланс в узлах и параллельное деление по Аткинсону; короткое замыкание через перемычку; цена дросселирования и рабочая точка вентилятора; итоговая смена с возмущением. Без диагональной ветви в MVP.\n5. Источники, границы и СИ: McPherson и Ушаков/Абрамов; boundary simplified; единицы СИ (м³/с, Па, Н·с²/м⁸); обязательное предупреждение «Учебная модель — не для проектирования или безопасностной проверки» / «Educational model — not for engineering design or safety verification».\n6. Agent API: claims.agents true сразу в MVP.\n7. Платформы: desktop (1280×800) и phone (390×844).",
+  "ruleSources": [
+    {
+      "id": "mcpherson-1993",
+      "publisher": "Chapman & Hall / Springer (M. J. McPherson)",
+      "url": "https://link.springer.com/book/10.1007/978-94-011-1550-6",
+      "version": "1st ed. (1993)",
+      "summary": "Subsurface Ventilation and Environmental Engineering — Ch. 5 (Atkinson's equation and incompressible airflow conservation) and Ch. 7 (series/parallel networks, regulators, free split, fan operating point).",
+      "scope": "public"
+    },
+    {
+      "id": "ushakov-abramov-spec",
+      "publisher": "М.: Недра (К. З. Ушаков и др., 1987; Ф. А. Абрамов, 1972) — учебная спецификация",
+      "file": "design/domain.md",
+      "version": "1.0.0",
+      "summary": "Учебная сводка базовых уравнений стационарной рудничной аэрологии по кн. «Аэрология горных предприятий» и «Рудничная аэрогазодинамика»: узловой баланс расхода, закон Аткинсона, параллельные ветви, перемычки и рабочая точка вентилятора в СИ.",
+      "scope": "public"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "domain",
+      "text": "Node conservation and Atkinson parallel split (K1): throttling low-resistance branch W1 increases parallel block pressure drop and raises airflow Q in branches W2 and W3 while preserving sum(Q_i) = Q_tot.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["reg-w1-down"],
+        "expect": "Math.abs((s.branches.w1.q + s.branches.w2.q + s.branches.w3.q + s.branches.b4.q) - s.qTot) < 1e-6 && s.branches.w3.q > s.initialW3Q && s.branches.w1.q < s.initialW1Q"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "domain",
+      "text": "Short-circuit breach (K2): an open crosscut stopping B4 diverts air straight to return, collapsing working-face flows while raising total fan flow; sealing B4 restores working-face flows.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["reg-w1-down", "reg-w1-down", "commit", "commit", "seal-b4"],
+        "expect": "s.branches.b4.sealed === true && s.branches.b4.q === 0 && s.branches.w3.q >= s.targets.w3.min"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "domain",
+      "text": "Throttling cost and fan operating point (K3): adding regulator resistance raises equivalent network resistance R_eq, lowers total airflow Q_tot, and raises fan depression H_f; fan speed steps shift H_0 and air power.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["reg-w1-down", "reg-w2-down", "reg-w3-down"],
+        "expect": "s.rEq > s.initialREq && s.qTot < s.initialQTot && s.hFan > s.initialHFan"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "Физика урока №1 (6-8 минут, 4 бита)",
+      "text": "The shift progresses through four structured beats (split, shortcircuit, fanpoint, shift) within 6-8 minutes and handles an operational resistance disturbance in the final shift.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "двуязычный интерфейс ru и en (переключение на лету без сброса эпизода, поддержка ?lang=ru|en)",
+      "text": "Full Russian and English interface with live locale switching preserving state, ?lang=ru|en support, and SI units (m3/s, Pa, N*s2/m8).",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "обязательное предупреждение «Учебная модель — не для проектирования или безопасностной проверки» / «Educational model — not for engineering design or safety verification»",
+      "text": "Visible non-blocking educational disclaimer in both RU and EN inside HUD/footer and RUN.md; completely original schematic with no external commercial tool references.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R7",
+      "source": "user",
+      "quote": "тёмная 2D инженерная мнемосхема / чертёж, engine plain, локальный кириллический OFL-шрифт",
+      "text": "Dark 2D engineering schematic rendered on Canvas with direct interactive hotspots on network elements, local Cyrillic OFL font, and responsive desktop (1280x800) and phone (390x844) layouts.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R8",
+      "source": "user",
+      "quote": "claims.agents true сразу в MVP",
+      "text": "Deterministic headless environment with shared rules.js, generated ga-kernel.js, three difficulty tiers, disjoint train/heldout/showcase splits, leak-check counterfactuals, and informed baseline policy.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R9",
+      "source": "user",
+      "quote": "офлайн-экспорт ga export --format html и zip",
+      "text": "Zero external CDN requests at runtime; compatible with standalone static hosting and ga export --format html and zip with LICENSE and qa/offline-route.json.",
+      "check": {
+        "kind": "play"
+      }
+    }
+  ]
+}
