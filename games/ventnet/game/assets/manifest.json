@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "fonts/ibm-plex-mono-cyrillic-400.woff2",
+      "kind": "font",
+      "sha256": "8bc4f83933a03c2059827a0228c3147ec4bee885c4ea0c363255dac2a782bac4",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/ibm-plex-mono/about",
+        "author": "IBM Corp.",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.5/files/ibm-plex-mono-cyrillic-400-normal.woff2",
+        "version": "5.2.5"
+      }
+    },
+    {
+      "path": "fonts/ibm-plex-mono-cyrillic-600.woff2",
+      "kind": "font",
+      "sha256": "654ae5761804d26b8f33a3f82f4b6b6e0017a426d2cc96f41ff4299a03c07f6b",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/ibm-plex-mono/about",
+        "author": "IBM Corp.",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.5/files/ibm-plex-mono-cyrillic-600-normal.woff2",
+        "version": "5.2.5"
+      }
+    },
+    {
+      "path": "fonts/ibm-plex-mono-latin-400.woff2",
+      "kind": "font",
+      "sha256": "3c5a451f9ec27a354b0c2bcca636c6ec17a651281aabf29f8427e210a1d31e85",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/ibm-plex-mono/about",
+        "author": "IBM Corp.",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.5/files/ibm-plex-mono-latin-400-normal.woff2",
+        "version": "5.2.5"
+      }
+    },
+    {
+      "path": "fonts/ibm-plex-mono-latin-600.woff2",
+      "kind": "font",
+      "sha256": "c4d3deb734a27e6d0dc7a6b464779f70ba1c272e26287860a14e35e85acb5b76",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/ibm-plex-mono/about",
+        "author": "IBM Corp.",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.5/files/ibm-plex-mono-latin-600-normal.woff2",
+        "version": "5.2.5"
+      }
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "kind": "reference",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/ibm-plex-mono/about",
+        "author": "IBM Corp.",
+        "license": "OFL-1.1"
+      }
+    }
+  ]
+}

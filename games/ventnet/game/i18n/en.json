@@ -1,0 +1,134 @@
+{
+  "lang": "EN",
+  "title": "Airway Circuit",
+  "subtitle": "Mine Network · Lesson 1",
+  "goal": "Keep airflow in faces W1–W3 inside their green bands.",
+  "goalNext": "Bring W1–W3 into green bands and click Commit Tick.",
+  "disclaimer": "Educational model — not for engineering design or safety verification",
+  "ready": {
+    "badge": "Lesson 1 · 6–8 min · SI",
+    "lead": "Adjust regulators, stopping B4, and fan F0 right on the map.",
+    "rule1": "Throttle short drift W1 to push air into deep face W3.",
+    "rule2": "Close open stopping B4 to stop the air short circuit.",
+    "rule3": "Keep W3 open and stay under fan pressure and air power limits.",
+    "start": "Start Shift"
+  },
+  "pause": {
+    "title": "Shift Paused",
+    "note": "Shift progress is paused.",
+    "resume": "Resume",
+    "reset": "To Start"
+  },
+  "hud": {
+    "pause": "Pause",
+    "tick": "Tick {tick}/{ticks}",
+    "moves": "Moves {left}",
+    "perMove": "move",
+    "integrity": "Stability",
+    "integrityWarn": "Risk!",
+    "qTot": "Q_tot",
+    "hFan": "Depression",
+    "pAir": "Air power",
+    "rEq": "R_eq",
+    "dpPar": "ΔP₁₂",
+    "limitWarn": "Over limit!",
+    "nodeSum": "ΣQ = {q1} + {q2} + {q3}{q4} = {qTot} m³/s"
+  },
+  "beats": {
+    "split": "Beat 1/4 · Air Split",
+    "shortcircuit": "Beat 2/4 · Stopping B4",
+    "fanpoint": "Beat 3/4 · Fan Point F0",
+    "shift": "Beat 4/4 · Final Shift"
+  },
+  "nodes": {
+    "n0": "INTAKE N0",
+    "n1": "SPLIT N1",
+    "n2": "RETURN N2",
+    "n3": "MAIN FAN F0"
+  },
+  "branches": {
+    "w1": "W1 · North Drift",
+    "w2": "W2 · Central Drift",
+    "w3": "W3 · Deep Face",
+    "b4": "B4 · Crosscut Stopping",
+    "w1Short": "W1 North",
+    "w2Short": "W2 Central",
+    "w3Short": "W3 Deep",
+    "b4Short": "B4 Stop"
+  },
+  "status": {
+    "low": "! STARVED",
+    "ok": "✓ TARGET",
+    "high": "▲ EXCESS",
+    "sealed": "SEALED",
+    "breached": "! BREACH",
+    "disturbed": "ΔR +{amount}"
+  },
+  "units": {
+    "q": "m³/s",
+    "p": "Pa",
+    "r": "N·s²/m⁸",
+    "kw": "kW"
+  },
+  "controls": {
+    "reg": "Reg",
+    "target": "Target",
+    "closeReg": "Throttle regulator {branch}",
+    "openReg": "Open regulator {branch}",
+    "seal": "Seal B4",
+    "fanStep": "Fan {step}/3",
+    "fanDown": "Lower fan step F0",
+    "fanUp": "Raise fan step F0",
+    "commit": "Commit Tick →",
+    "commitFinal": "Finish Shift →",
+    "btnRegDown": "W{num}−",
+    "btnRegUp": "W{num}+",
+    "btnFanDown": "F−",
+    "btnFanUp": "F+",
+    "promptFirst": "Throttle W1−",
+    "limit": "{rem}/{max}"
+  },
+  "chart": {
+    "title": "FAN POINT F0 · H(Q)",
+    "fan": "Fan Curve H(Q)",
+    "net": "Network R·Q²",
+    "limit": "Limit {hMax} Pa"
+  },
+  "coach": {
+    "start": "Click W1− on the map to raise ΔP₁₂ and feed face W3.",
+    "confirmedFirst": "Confirmed: W1 resistance rose and face W3 flow increased.",
+    "regClosed": "Regulator closed: airflow shifted across parallel branches.",
+    "regOpened": "Regulator opened: total resistance R_eq dropped.",
+    "warnFreeSplit": "Caution: throttling W3 raises total resistance and fan pressure.",
+    "sealed": "Stopping B4 sealed: fresh air returned to working faces.",
+    "fanUp": "Fan step raised: airflow, pressure, and air power rose.",
+    "fanDown": "Fan step lowered: pressure and air power dropped.",
+    "overloadWarn": "Pressure or air power limit exceeded!",
+    "readyCommit": "All faces are in green bands — click Commit Tick.",
+    "stable": "Tick held stably. Keep managing the shift.",
+    "breach": "Stopping B4 is open! Total flow jumped while faces starved — seal B4.",
+    "fanpoint": "Demand changed: keep W3 open and stay under fan limits.",
+    "fanEco": "Low-power demand: step down fan F0 and rebalance.",
+    "disturbance": "Disturbance in {branch} (+{amount} N·s²/m⁸). Rebalance airways.",
+    "imbalance": "Out-of-band faces reduced Stability.",
+    "overload": "Fan overload reduced Stability.",
+    "starvation": "Airflow error reduced Stability.",
+    "won": "Shift complete.",
+    "lost": "Stability reached zero."
+  },
+  "result": {
+    "wonTitle": "Shift Balanced",
+    "lostTitle": "Shift Failed",
+    "wonLine": "All 4 Lesson 1 regimes completed.",
+    "causeBreach": "Stability hit zero: open stopping B4 caused a short circuit.",
+    "causeOverload": "Stability hit zero: fan pressure or air power broke the limit.",
+    "causeStarvation": "Stability hit zero: faces stayed outside target airflow bands.",
+    "statTicks": "Stable ticks: {stable}/{ticks}",
+    "statScore": "Score: {score}",
+    "statPower": "Peak air power: {power} kW",
+    "statDep": "Peak depression: {dep} Pa",
+    "again": "Replay",
+    "nextSeed": "New Shift",
+    "toReady": "To Start"
+  }
+}

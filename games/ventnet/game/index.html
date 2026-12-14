@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru" data-ga-state="ready" data-ga-turn="tick" data-ga-flow="off">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title data-i18n="title">Воздушный контур</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <header id="hud" class="hud" data-ga-hud="status">
+    <div class="brand">
+      <h1 class="brand-title" data-ga-copy="title" data-i18n="title">Воздушный контур</h1>
+      <p class="brand-sub" data-ga-copy="subtitle" data-i18n="subtitle">Шахтная сеть · Урок №1</p>
+    </div>
+
+    <div class="hud-chips">
+      <span class="chip chip-beat" id="beatChip"></span>
+      <span class="chip" id="tickChip"></span>
+      <span class="chip" id="movesChip" data-ga-meter="movesLeft" data-ga-min="0" data-ga-max="34"></span>
+      <span class="chip chip-cost" id="moveCost" data-ga-preview><b data-ga-delta="movesLeft" data-ga-value="-1">−1</b> <span data-i18n="hud.perMove">ход</span></span>
+    </div>
+
+    <div class="hud-right">
+      <div class="meter-integrity" id="integrityMeter"
+           data-ga-meter="integrity" data-ga-min="0" data-ga-max="9"
+           data-ga-threshold="0" data-ga-fail="below" data-ga-level="ok">
+        <span class="meter-lbl" data-ga-meter-label data-i18n="hud.integrity">Стабильность</span>
+        <span class="meter-val" id="integrityVal">9/9</span>
+        <strong class="meter-warn" id="integrityWarn" data-ga-warning hidden data-i18n="hud.integrityWarn"></strong>
+      </div>
+
+      <div class="telemetry" id="telemetry">
+        <span class="tel-item"><span class="tel-k" data-i18n="hud.qTot">Q_общ</span><span class="tel-v" id="valQTot">50.1</span></span>
+        <span class="tel-item" id="telH"><span class="tel-k" data-i18n="hud.hFan">Депрессия</span><span class="tel-v" id="valHFan">598</span></span>
+        <span class="tel-item" id="telP"><span class="tel-k" data-i18n="hud.pAir">Мощность струи</span><span class="tel-v" id="valPAir">30.0</span></span>
+      </div>
+
+      <div class="hud-btns">
+        <button id="pauseBtn" class="ui-btn" type="button" data-ga-ui="pause" data-i18n="hud.pause" hidden>Пауза</button>
+        <button id="langBtn" class="ui-btn ui-btn-accent" type="button" data-ga-locale-switch>EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="world" class="world" data-ga-world data-ga-art-stage>
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <section id="readyOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="readyHeading">
+      <div class="dialog-card">
+        <p class="dialog-badge" data-i18n="ready.badge"></p>
+        <h2 id="readyHeading" data-i18n="title"></h2>
+        <p class="dialog-goal" data-i18n="goal"></p>
+        <ul class="dialog-rules">
+          <li data-i18n="ready.rule1"></li>
+          <li data-i18n="ready.rule2"></li>
+          <li data-i18n="ready.rule3"></li>
+        </ul>
+        <div class="dialog-actions">
+          <button id="startBtn" class="primary-btn" type="button" data-ga-ui="start" data-i18n="ready.start"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pauseOverlay" class="overlay" role="dialog" aria-modal="true" hidden aria-labelledby="pauseHeading">
+      <div class="dialog-card compact">
+        <h2 id="pauseHeading" data-i18n="pause.title"></h2>
+        <p class="dialog-note" data-i18n="pause.note"></p>
+        <div class="dialog-actions">
+          <button id="resumeBtn" class="primary-btn" type="button" data-ga-ui="resume" data-i18n="pause.resume"></button>
+          <button id="pauseResetBtn" class="ui-btn" type="button" data-ga-ui="reset" data-i18n="pause.reset"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultOverlay" class="overlay" role="dialog" aria-modal="true" hidden aria-labelledby="resTitle">
+      <div class="dialog-card compact">
+        <h2 id="resTitle"></h2>
+        <p id="resLine" class="dialog-note"></p>
+        <p id="resCause" class="dialog-cause" data-ga-cause hidden></p>
+        <ul id="resStats" class="res-stats"></ul>
+        <div class="history-slot" data-ga-history-container hidden></div>
+        <div class="dialog-actions">
+          <button id="againBtn" class="primary-btn" type="button" data-ga-ui="restart" data-i18n="result.again"></button>
+          <button id="nextSeedBtn" class="ui-btn" type="button" data-i18n="result.nextSeed"></button>
+          <button id="endResetBtn" class="ui-btn" type="button" data-ga-ui="reset" data-i18n="result.toReady"></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="hotspots" class="hotspots"></div>
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="footer-row">
+      <div class="coach-box">
+        <span class="coach-dot" id="coachDot" aria-hidden="true"></span>
+        <div class="coach-copy">
+          <p id="goalActive" class="goal-inline" data-ga-hud="critical" data-ga-goal="shift"></p>
+          <p id="coach" class="coach-text" data-ga-feedback role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <button id="commitBtn" class="commit-btn" type="button" data-ga-action="commit">
+        <svg class="btn-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="commitLabel"></span>
+      </button>
+    </div>
+    <div class="disclaimer-row">
+      <span id="disclaimer" class="disclaimer" data-i18n="disclaimer">Учебная модель — не для проектирования или безопасностной проверки</span>
+      <span id="netSummary" class="net-summary"></span>
+    </div>
+  </footer>
+</div>
+
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
